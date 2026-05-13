@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="KOŠYK подбирает рецепты по продуктам дома и собирает недостающие ингредиенты в корзину."
+    />
+    <title>KOŠYK — рецепты из того, что есть дома</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#app" aria-label="KOŠYK">
+          <span class="brand-mark">K</span>
+          <span>
+            <strong>KOŠYK</strong>
+            <small>на страже ваших покупок</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Основные разделы">
+          <a href="#recipes">Рецепты</a>
+          <a href="#advisor">AI-нутрициолог</a>
+          <a href="#cart">Корзина</a>
+        </nav>
+      </header>
+
+      <main id="app">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Умный подбор блюд</p>
+            <h1>Скажи, что есть дома, а KOŠYK соберет ужин.</h1>
+            <p class="hero-text">
+              Приложение сравнивает продукты с базой рецептов, показывает БЖУ,
+              объясняет выбор и собирает недостающие ингредиенты в корзину.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-action" href="#pantry">Подобрать рецепт</a>
+              <a class="secondary-action" href="#recipes">Посмотреть варианты</a>
+            </div>
+          </div>
+
+          <aside class="pantry-panel" id="pantry">
+            <div class="panel-heading">
+              <p class="eyebrow">Ваш холодильник</p>
+              <h2>Добавьте продукты</h2>
+            </div>
+            <label class="search-field" for="ingredientSearch">
+              <span>Поиск продукта</span>
+              <input
+                id="ingredientSearch"
+                type="search"
+                autocomplete="off"
+                placeholder="Например: курица, рис, томаты"
+              />
+            </label>
+            <div id="suggestions" class="suggestions" aria-label="Подсказки продуктов"></div>
+            <div class="chips-wrap" aria-live="polite">
+              <div class="chips-heading">
+                <span>Выбрано</span>
+                <button id="clearPantry" class="ghost-button" type="button">Очистить</button>
+              </div>
+              <div id="selectedIngredients" class="selected-chips"></div>
+            </div>
+            <div class="quick-sets" aria-label="Быстрые наборы продуктов">
+              <button type="button" data-set="student">Студенческий набор</button>
+              <button type="button" data-set="fitness">Фитнес-ужин</button>
+              <button type="button" data-set="comfort">Домашний обед</button>
+            </div>
+          </aside>
+        </section>
+
+        <section class="workspace">
+          <section class="results-panel" id="recipes">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Рекомендации</p>
+                <h2>Что можно приготовить</h2>
+              </div>
+              <div class="filters" aria-label="Фильтры рецептов">
+                <button type="button" class="filter is-active" data-filter="all">Все</button>
+                <button type="button" class="filter" data-filter="quick">Быстро</button>
+                <button type="button" class="filter" data-filter="healthy">ЗОЖ</button>
+                <button type="button" class="filter" data-filter="budget">Бюджетно</button>
+                <button type="button" class="filter" data-filter="protein">Белок</button>
+                <button type="button" class="filter" data-filter="veggie">Вегетарианское</button>
+              </div>
+            </div>
+            <div id="recipeGrid" class="recipe-grid"></div>
+          </section>
+        </section>
+
+        <section class="insight-grid">
+          <section class="advisor-panel" id="advisor">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">Симулированный AI</p>
+                <h2>AI-нутрициолог</h2>
+              </div>
+              <button id="refreshAdvice" class="ghost-button" type="button">Обновить совет</button>
+            </div>
+            <div id="advisorMessage" class="advisor-message"></div>
+          </section>
+
+          <section class="cart-panel" id="cart">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">Автокорзина</p>
+                <h2>Чего не хватает</h2>
+              </div>
+              <span id="cartTotal" class="cart-total">0 ₽</span>
+            </div>
+            <div id="cartItems" class="cart-items"></div>
+            <a id="deliveryLink" class="primary-action full-width" target="_blank" rel="noreferrer">
+              Найти продукты в доставке
+            </a>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="recipeDialog" class="recipe-dialog">
+      <div class="dialog-body">
+        <button id="closeRecipe" class="close-button" type="button" aria-label="Закрыть">×</button>
+        <div id="recipeDetails"></div>
+      </div>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

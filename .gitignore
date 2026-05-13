@@ -1,0 +1,12 @@
+.DS_Store
+
+# Source materials stay local; the GitHub Pages repo only needs the web app.
+*.pdf
+*.docx
+*.freenotes
+image_*.png
+
+# Local temporary files.
+.cache/
+dist/
+node_modules/
