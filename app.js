@@ -238,7 +238,7 @@ const recipes = [
     time: 10,
     servings: 1,
     difficulty: "легко",
-    image: "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=900&q=80",
+    image: "./assets/oatmeal-berries.jpg",
     tags: ["quick", "healthy", "budget", "veggie"],
     ingredients: [
       { id: "oats", amount: "60 г" },
