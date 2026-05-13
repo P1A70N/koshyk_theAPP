@@ -138,7 +138,7 @@ const recipes = [
     time: 20,
     servings: 2,
     difficulty: "легко",
-    image: "https://images.unsplash.com/photo-1562967916-eb82221dfb92?auto=format&fit=crop&w=900&q=80",
+    image: "./assets/tuna-rice-salad.jpg",
     tags: ["quick", "protein", "budget"],
     ingredients: [
       { id: "tuna", amount: "1 банка" },
@@ -363,7 +363,7 @@ const recipes = [
     time: 28,
     servings: 3,
     difficulty: "легко",
-    image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=80",
+    image: "./assets/beans-potato-skillet.jpg",
     tags: ["budget", "veggie"],
     ingredients: [
       { id: "potato", amount: "500 г" },
